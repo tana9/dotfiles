@@ -1,0 +1,45 @@
+[mgr]
+ratio = [1, 3, 4]
+sort_by = "natural"
+sort_sensitive = false
+show_hidden = false
+show_symlink = true
+
+[preview]
+tab_size = 2
+max_width = 1200
+max_height = 1200
+
+[plugin]
+prepend_previewers = [
+  # Word / OpenDocument / RTF を pandoc でテキスト化してプレビュー（piper.yazi）
+  { url = "*.{docx,DOCX,odt,rtf}", run = 'piper -- pandoc -t plain --wrap=auto --columns="$w" "$1"' },
+  # Excel（.xlsx）を pandoc で表としてテキスト化（旧形式の .xls は非対応）
+  { url = "*.{xlsx,XLSX}",         run = 'piper -- pandoc -t plain --wrap=auto --columns="$w" "$1"' },
+  # PowerPoint（.pptx）を pandoc でテキスト化（旧形式の .ppt は非対応）
+  { url = "*.{pptx,PPTX}",         run = 'piper -- pandoc -t plain --wrap=auto --columns="$w" "$1"' },
+  # Markdown を glow で整形表示（$t はターミナルの light/dark を piper が渡す）
+  { url = "*.{md,MD,markdown}",    run = 'piper -- CLICOLOR_FORCE=1 glow -w "$w" -s "$t" "$1"' },
+]
+# git.yazi: ファイル一覧に Git の状態を表示（init.lua で setup）
+prepend_fetchers = [
+  { url = "*",  run = "git", group = "git" },
+  { url = "*/", run = "git", group = "git" },
+]
+
+[opener]
+# %s は yazi が自動でクォートするので囲まない
+edit = [{ run = 'nvim %s', block = true, desc = "nvim" }]
+# start は1ファイルしか開けないので %s1（公式デフォルトと同じ）
+open = [{ run = 'start "" %s1', orphan = true, desc = "Open" }]
+
+[open]
+# prepend_rules にしてデフォルトのルール（reveal / extract / 空ファイル等）を残す
+prepend_rules = [
+  { mime = "text/*",           use = ["edit", "reveal"] },
+  { mime = "application/json", use = ["edit", "reveal"] },
+  { mime = "application/toml", use = ["edit", "reveal"] },
+  # デフォルトは mpv を使う play なので、関連付けアプリで開くよう上書き
+  { mime = "video/*",          use = ["open", "reveal"] },
+  { mime = "audio/*",          use = ["open", "reveal"] },
+]

@@ -1,0 +1,11 @@
+[neovim]
+path = "nvim"
+wsl = false
+
+[font]
+family = "UDEV Gothic 35NFLG"
+size = 14
+
+[window]
+blur = true
+opacity = 0.9

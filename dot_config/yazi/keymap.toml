@@ -1,0 +1,4 @@
+[mgr]
+prepend_keymap = [
+  { on = "<C-s>", run = '''shell 'fd --type f | fzf --bind "enter:become(nvim {})"' --block''', desc = "fzf で検索して開く" },
+]

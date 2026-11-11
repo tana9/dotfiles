@@ -1,0 +1,50 @@
+[[menu]]
+  name = "フォルダ履歴から選択"
+  description = "あふwのフォルダ履歴から選択して移動"
+  command = "afxw-his.exe"
+  args = []
+
+[[menu]]
+  name = "zoxideから選択"
+  description = "zoxideのfrecencyデータベースから選択して移動"
+  command = "afxw-zox.exe"
+  args = []
+
+[[menu]]
+  name = "ブックマークから選択"
+  description = "ブックマークから選択して移動"
+  command = "afxw-bm.exe"
+  args = []
+
+[[menu]]
+  name = "ブックマークを追加"
+  description = "現在のディレクトリをブックマークに追加"
+  command = "afxw-bm.exe"
+  args = ["-a", ""]
+
+[settings]
+  tool_dir = ""
+
+[[menu]]
+  name = "ファイルを開く"
+  description = "選択したファイルをプログラムで開く"
+  command = "afxw-open.exe"
+  args = ["{files}"]
+
+[[menu]]
+  name = "Windows Terminalで開く"
+  description = "現在のフォルダをWindows Terminalで開く"
+  command = "afxw-wt.exe"
+  args = []
+
+[[menu]]
+  name = "キーワード検索"
+  description = "現在のフォルダ以下をripgrepで検索"
+  command = "afxw-rg.exe"
+  args = []
+
+[[menu]]
+  name = "WinMergeで比較"
+  description = "マークした2項目をWinMergeで比較"
+  command = "afxw-diff.exe"
+  args = []
