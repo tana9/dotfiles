@@ -1,4 +1,15 @@
 [mgr]
 prepend_keymap = [
   { on = "<C-s>", run = '''shell 'fd --type f | fzf --bind "enter:become(nvim {})"' --block''', desc = "fzf で検索して開く" },
+  { on = "'", run = "plugin whoosh jump_by_key", desc = "ブックマーク一覧" },
+  { on = [ "b", "a" ], run = "plugin whoosh save", desc = "カーソル位置をブックマーク" },
+  { on = [ "b", "A" ], run = "plugin whoosh save_cwd", desc = "現在のディレクトリをブックマーク" },
+  { on = [ "b", "t" ], run = "plugin whoosh save_temp", desc = "カーソル位置を一時ブックマーク" },
+  { on = [ "b", "T" ], run = "plugin whoosh save_cwd_temp", desc = "現在のディレクトリを一時ブックマーク" },
+  { on = [ "b", "f" ], run = "plugin whoosh jump_by_fzf", desc = "fzf でブックマーク検索" },
+  { on = [ "b", "d" ], run = "plugin whoosh delete_by_key", desc = "ブックマークを削除" },
+  { on = [ "b", "D" ], run = "plugin whoosh delete_by_fzf", desc = "fzf で複数ブックマークを削除" },
+  { on = [ "b", "C" ], run = "plugin whoosh delete_all", desc = "ユーザーブックマークをすべて削除" },
+  { on = [ "b", "r" ], run = "plugin whoosh rename_by_key", desc = "ブックマーク名を変更" },
+  { on = [ "b", "R" ], run = "plugin whoosh rename_by_fzf", desc = "fzf でブックマーク名を変更" },
 ]
